@@ -1,11 +1,11 @@
 ---
-name: revisao-tcc
-description: Use ao alterar a monografia ou qualquer documento de TCC deste repositório (.docx em Monografia/ ou cópias dela). Define como editar sem perder o original, o tom acadêmico esperado e o arquivo Markdown de Antes/Depois, com marca-texto, que deve acompanhar toda alteração.
+name: editar-tcc-e-registrar-alteracoes
+description: Use quando um agente de IA for alterar a monografia ou qualquer documento de TCC deste repositório (.docx em Monografia/ ou cópias dela). Define como editar sem perder o original, o tom acadêmico esperado e o arquivo Markdown de Antes/Depois, com marca-texto, que registra cada alteração para os autores revisarem.
 ---
 
-# Revisão de documentos do TCC
+# Edição de documentos do TCC com registro de alterações
 
-Siga estas regras sempre que alterar a monografia ou outro documento do TCC, sem esperar que o usuário peça.
+Estas regras são para o agente de IA que edita a monografia ou outro documento do TCC. Siga-as sempre, sem esperar que o usuário peça. Quem revisa o resultado são os autores, a partir do arquivo de Antes/Depois da seção 4.
 
 ## 1. Nunca sobrescreva o original
 
@@ -52,7 +52,7 @@ Toda alteração gera um `.md` salvo ao lado do documento editado, com o nome `<
 **Script de apoio:** `scripts/gerar_md_alteracoes.py` compara duas versões do `.docx` e gera esse MD automaticamente:
 
 ```
-python .claude/skills/revisao-tcc/scripts/gerar_md_alteracoes.py "antes.docx" "depois.docx" "saida - alteracoes.md" --titulo "Assunto do pedido"
+python .claude/skills/editar-tcc-e-registrar-alteracoes/scripts/gerar_md_alteracoes.py "antes.docx" "depois.docx" "saida - alteracoes.md" --titulo "Assunto do pedido"
 ```
 
 Revise o resultado e acrescente à mão os pontos para confirmação.
