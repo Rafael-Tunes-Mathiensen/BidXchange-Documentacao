@@ -52,7 +52,7 @@ Toda alteração gera um `.md` salvo ao lado do documento editado, com o nome `<
 **Script de apoio:** `scripts/gerar_md_alteracoes.py` compara duas versões do `.docx` e gera esse MD automaticamente:
 
 ```
-python .claude/skills/editar-tcc-e-registrar-alteracoes/scripts/gerar_md_alteracoes.py "antes.docx" "depois.docx" "saida - alteracoes.md" --titulo "Assunto do pedido"
+python .agents/skills/editar-tcc-e-registrar-alteracoes/scripts/gerar_md_alteracoes.py "antes.docx" "depois.docx" "saida - alteracoes.md" --titulo "Assunto do pedido"
 ```
 
 Revise o resultado e acrescente à mão os pontos para confirmação.
