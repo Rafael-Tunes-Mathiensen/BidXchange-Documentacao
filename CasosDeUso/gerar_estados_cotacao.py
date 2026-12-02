@@ -1,6 +1,6 @@
 """Gera CasosDeUso/EstadosCotacao.png (Figura 5 da monografia).
 
-Fonte dos estados e das transições: código do BidXchange, revisão 1aa8783
+Fonte dos estados e das transições: código do BidXchange, versão 3.0.0, revisão 7478b86
 (bidxchange/models/quotes.py, services/quotes.py e services/proposals.py).
 Uso: python gerar_estados_cotacao.py (requer matplotlib).
 """
@@ -61,14 +61,14 @@ ax.text(34, 113, 'criar e publicar\n(CU12)', ha='center', va='center', fontsize=
 arrow(edge(ras, 'r'), edge(asc, 'l'), 'publicar\n(CU12 ou CU13)', (41, 102.6))
 arrow(edge(ras, 'b'), edge(can, 't'), 'cancelar rascunho (CU14)', (21.5, 87), ha='left')
 arrow((edge(asc, 'r')[0], 100.5), edge(cesc, 'l'), 'selecionar proposta (CU15)', (88, 106.8), rad=-0.08)
-arrow((edge(asc, 'r')[0], 96), edge(sesc, 'l'), 'encerrar sem escolha (CU14)', (88, 90.2), rad=0.0)
+arrow((edge(asc, 'r')[0], 96), edge(sesc, 'l'), 'encerrar sem escolha (CU14)\nou rotina diária (RF12)', (88, 96.6), rad=0.0)
 
 arrow(edge(asc, 'b'), edge(susp, 't'), 'suspender', (65, 86.7), dashed=True, ha='left')
 arrow((edge(susp, 'l')[0], 74), (edge(can, 'r')[0] + 0.2, 74), None, dashed=True) if False else None
 
 # prazo
 ax.add_patch(FancyBboxPatch((78, 60), 59, 11, boxstyle='round,pad=0,rounding_size=1.5', fc='white', ec=AMBER, lw=1.5, ls=(0, (4, 3))))
-ax.text(107.5, 65.5, 'Fim do prazo (closes_at): bloqueia novos envios de propostas,\nmas a cotação continua Aberta; não há encerramento automático (RF12).\nSuspender e reabrir cotação não existem no código.',
+ax.text(107.5, 65.5, 'Fim do prazo (closes_at): bloqueia novos envios e a cotação continua\nAberta. Após 30 dias (janela configurável), a rotina diária a encerra\nsem escolha (RF12). Suspender e reabrir não existem no código.',
         ha='center', va='center', fontsize=9, color=AMBER, linespacing=1.35)
 ax.add_patch(FancyArrowPatch((98, 71), (68, 92.5), arrowstyle='-', lw=1.2, color=AMBER, ls=(0, (3, 3)), connectionstyle='arc3,rad=0.0'))
 

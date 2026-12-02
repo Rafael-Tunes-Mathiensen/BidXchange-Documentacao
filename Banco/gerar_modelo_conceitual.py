@@ -1,6 +1,6 @@
 """Gera Banco/ModeloConceitual.png (Figura 6 da monografia).
 
-Fonte das entidades, relações e cardinalidades: código do BidXchange, revisão 1aa8783
+Fonte das entidades, relações e cardinalidades: código do BidXchange, versão 3.0.0, revisão 7478b86
 (accounts/models.py, bidxchange/models/*.py), conferido com o modelo físico.
 Uso: python gerar_modelo_conceitual.py (requer matplotlib).
 """
@@ -124,7 +124,7 @@ note(2, 24, 66, 12.5, 'Restrições de integridade\n'
      '      fornecedor da proposta vencedora e é única por cotação.\n'
      'R3  O favorito liga uma instituição a um fornecedor, sem repetição.\n'
      'R4  Cada participante vota uma vez por votação.', size=8.3)
-note(70, 10, 68, 19.5, 'Notas\n'
+note(70, 2, 68, 27.5, 'Notas\n'
      'N1  O usuário também é o autor registrado de cotações, propostas,\n'
      '       votações, avaliações, conversas, mensagens e favoritos; essas\n'
      '       ligações foram omitidas para não poluir o desenho.\n'
@@ -134,7 +134,11 @@ note(70, 10, 68, 19.5, 'Notas\n'
      'N4  O chamado de pedido de categoria pode apontar para a categoria\n'
      '       criada (0..1). A notificação tem usuário e/ou organização como\n'
      '       destino. O evento de auditoria cita a entidade afetada por tipo\n'
-     '       e identificador, sem chave estrangeira.', size=8.0, color=GRAY)
+     '       e identificador, sem chave estrangeira.\n'
+     'N5  Versão 3.0.0: o chamado tem no máximo um anexo (0..1); a\n'
+     '       instituição envia convites de fornecedor (1..N), únicos por\n'
+     '       e-mail enquanto pendentes; o relatório administrativo salvo\n'
+     '       guarda filtros e contagens, sem chave estrangeira.', size=8.0, color=GRAY)
 ax.text(2, 15.5, 'Cardinalidade (mínima..máxima): 1 = exatamente um; 0..1 = opcional;\nN = um ou mais; 0..N = nenhum ou vários. Moldura dupla = entidade\nassociativa (resolve uma relação N para N entre duas entidades).',
         fontsize=8.0, color=GRAY, ha='left', va='center', linespacing=1.35)
 fig.savefig('ModeloConceitual.png', dpi=100, facecolor='white')
